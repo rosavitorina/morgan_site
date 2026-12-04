@@ -770,7 +770,7 @@
     /* Fim da página inicial: arco do portão atrás da seta */
     .lp-fim { position: relative; height: clamp(150px, 14vw, 200px); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
     .lp-fim .lp-portao { position: absolute; z-index: -1; left: 50%; top: calc(min(1511px, 106vw) * -.087); width: min(1511px, 106vw); aspect-ratio: 1511 / 602; transform: translateX(-50%); pointer-events: none; }
-    #page-home { position: relative; isolation: isolate; overflow-x: clip; }
+    .page-section { position: relative; isolation: isolate; overflow-x: clip; }
 
     /* Sobre mim: área vazia para a Morgan escrever depois */
     .lp-sobre { min-height: 8rem; color: #9a9aa8; font-size: .9rem; line-height: 1.65; }
@@ -779,6 +779,62 @@
     .admin-on .lp-sobre:empty::before { content: 'Seu texto vai aqui (este aviso só aparece no seu PC)'; font: 400 11px 'JetBrains Mono', monospace; }
 
     @media (prefers-reduced-motion: reduce) { .lp-musa, .lp-dot { animation: none; } }
+
+    /* ===== Movimento (dez/2026) =====
+       Abertura: o topo "se desenha" uma vez (espiral, anel, musa, cruzes como tinta, nome).
+       Troca de página: só o conteúdo de baixo entra; o topo fica. */
+    :root { --lp-ease: cubic-bezier(.16, 1, .3, 1); }
+    .lp-glow, .lp-pontos, .lp-fundo { animation: lpFade 1.6s ease-out both; }
+    .lp-espiral { stroke-dasharray: 1000; animation: lpDraw 2.6s var(--lp-ease) .1s both; }
+    .lp-anel { animation: lpRingIn 1.2s var(--lp-ease) .2s both, lpSpin 160s linear 1.4s infinite; }
+    .lp-anel-grande { animation: lpFade 2s ease-out both, lpSpin 240s linear infinite reverse; }
+    .lp-musa { animation: lpMusaIn 1.1s var(--lp-ease) .4s both, lpFloat 4s ease-in-out 1.5s infinite; }
+    .lp-cruz.lp-c1, .lp-cruz.lp-c2, .lp-cruz.lp-c3, .lp-par { animation: lpInk 1.3s var(--lp-ease) both; }
+    .lp-c1 { animation-delay: .55s !important; } .lp-c2 { animation-delay: .7s !important; } .lp-c3 { animation-delay: .85s !important; }
+    .lp-p2 { animation-delay: .6s !important; } .lp-p1 { animation-delay: .8s !important; }
+    .lp-titulo { animation: lpReveal 1.2s var(--lp-ease) 1s both; }
+    .lp-titulo-2 { animation: lpSpread 1.1s var(--lp-ease) 1.35s both; }
+    .lp-arroba { animation: lpMusaIn .9s var(--lp-ease) 1.7s both; }
+    .lp-hero.lp-off .lp-stage *, .lp-hero.lp-off .lp-stage { animation-play-state: paused !important; }
+    @keyframes lpFade { from { opacity: 0; } }
+    @keyframes lpDraw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+    @keyframes lpRingIn { from { opacity: 0; scale: .82; filter: blur(6px); } }
+    @keyframes lpSpin { to { rotate: 360deg; } }
+    @keyframes lpMusaIn { from { opacity: 0; filter: blur(14px); } }
+    @keyframes lpInk { from { clip-path: inset(0 0 100% 0); opacity: .2; } to { clip-path: inset(0 0 0 0); } }
+    @keyframes lpReveal { 0% { clip-path: inset(-40px 100% -40px -40px); opacity: 0; } 6% { opacity: 1; } 100% { clip-path: inset(-40px -40px -40px -40px); } }
+    @keyframes lpSpread { from { opacity: 0; letter-spacing: 34px; filter: blur(4px); } }
+
+    .page-section.lp-entra > :not(.fixed) { animation: lpEntra .45s var(--lp-ease) both; }
+    @keyframes lpEntra { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
+
+    /* Botão da página atual: invertido (escuro com contorno claro) */
+    .lp-pill { transition: background-color .25s, color .25s, box-shadow .2s, transform .12s; }
+    .lp-pill.is-active { background: #070709; color: #f4f4f6; box-shadow: 0 0 0 1px rgba(244, 244, 246, .85), 0 0 16px rgba(123, 163, 216, .45); }
+    .lp-pill:active { transform: scale(.96); }
+
+    /* Fim de cada página: seta sobre o portão */
+    .lp-seta { color: #9a9aa8; display: block; transition: color .2s; }
+    .lp-seta svg { width: 58px; height: 58px; animation: lpSeta 2.6s ease-in-out infinite; }
+    .lp-seta:hover, .lp-seta:focus-visible { color: #f4f4f6; }
+    @keyframes lpSeta { 50% { translate: 0 6px; } }
+
+    /* Títulos das páginas na mesma letra dos botões do menu */
+    .page-section h2.font-serif { font-family: 'Cinzel', Georgia, serif; font-weight: 600; letter-spacing: .03em; font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.15; text-wrap: balance; }
+
+    /* Letra mínima de 11 px para o celular (rótulos de 10 px ficavam difíceis de ler) */
+    .text-\[10px\] { font-size: 11px !important; }
+
+    /* Detalhes do navegador no tema */
+    html { scrollbar-color: #2b2f4a #070709; }
+    :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid #7ba3d8; outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lp-stage, .lp-stage * { animation: lpFade .6s ease-out both !important; }
+      .lp-espiral { stroke-dasharray: none; }
+      .page-section.lp-entra > :not(.fixed) { animation: lpFade .25s ease-out both; }
+      .lp-seta svg { animation: none; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-alabaster selection:text-obsidian">
@@ -1025,6 +1081,77 @@
   </div>
 
 
+  <!-- TOPO FIXO: o mesmo em todas as páginas; o menu só troca o conteúdo de baixo -->
+  <div id="topo">
+  <!-- BARRA DE STATUS SUPERIOR (protótipo) -->
+    <div class="lp-topbar">
+      <span class="lp-dot" aria-hidden="true"></span>
+      <span>ESTÚDIO EXCLUSIVO EM SÃO JOSÉ - SC</span>
+      <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Morgan (@_morgantattoo)">
+        <svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>
+      </a>
+    </div>
+
+    <!-- 1. TOPO DO PROTÓTIPO: cruzes, anel de espinhos, musa e o nome.
+         O palco tem 1430 x 706 px e é escalado para a largura da tela (fitLanding). -->
+    <div id="inicio" class="lp-hero">
+      <div class="lp-stage" aria-hidden="true">
+        <img class="lp-fundo" src="./assets/img/landing/fundo.webp" alt="" decoding="async">
+        <i class="lp-m lp-anel-grande"></i>
+        <i class="lp-glow lp-g1"></i><i class="lp-glow lp-g2"></i><i class="lp-glow lp-g3"></i><i class="lp-glow lp-g4"></i>
+        <i class="lp-pontos"></i>
+        <i class="lp-portao lp-portao-hero"></i>
+        <svg class="lp-espiral"><use href="#i-spiral"/></svg>
+        <i class="lp-musa"><i class="lp-m"></i></i>
+        <i class="lp-m lp-anel"></i>
+        <i class="lp-m lp-cruz lp-c1"></i><i class="lp-m lp-cruz lp-c2"></i><i class="lp-m lp-cruz lp-c2"></i><i class="lp-m lp-cruz lp-c3"></i>
+        <i class="lp-par lp-p1"><i class="lp-m lp-cruz"></i><i class="lp-m lp-cruz lp-fill"></i></i>
+        <i class="lp-par lp-p2"><i class="lp-m lp-cruz"></i><i class="lp-m lp-cruz lp-fill"></i></i>
+        <span class="lp-titulo">m  o  r  g  a  n</span>
+        <span class="lp-titulo-2">t     a     t     t     o     o</span>
+        <span class="lp-arroba">@_morgantattoo</span>
+      </div>
+      <h1 class="lp-sr">Morgan Tattoo (@_morgantattoo)</h1>
+    </div>
+
+    <!-- Faixa de estilos deslizando devagar (a segunda metade repete a primeira para o loop não ter emenda) -->
+    <div class="lp-faixa">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>blackwork</span><b>✦</b><span>bold line</span><b>✦</b><span>manga style</span><b>✦</b><span>cybersigilism</span><b>✦</b><span>lettering</span><b>✦</b><span>flashes</span><b>✦</b>
+          <span>blackwork</span><b>✦</b><span>bold line</span><b>✦</b><span>manga style</span><b>✦</b><span>cybersigilism</span><b>✦</b><span>lettering</span><b>✦</b><span>flashes</span><b>✦</b>
+        </div>
+      </div>
+      <div class="moon-phases lp-luas" aria-hidden="true"><i class="moon m0"></i><i class="moon m1"></i><i class="moon m2"></i><i class="moon m3"></i><i class="moon m4"></i><i class="moon m5"></i><i class="moon m6"></i><i class="moon m7"></i><i class="moon m8"></i></div>
+    </div>
+
+    <!-- 2. MENU DO PROTÓTIPO: botões brancos sobre faixas de filigrana -->
+    <nav class="lp-menu has-art" aria-label="Navegação Principal">
+      <i class="fili fili-tl" aria-hidden="true"></i><i class="fili fili-tr fili-sm" aria-hidden="true"></i>
+      <div class="lp-linha">
+        <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="lp-pill">Início</a>
+        <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="lp-pill">Provador</a>
+        <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="lp-pill">Artes</a>
+      </div>
+      <div class="lp-linha lp-linha-2">
+        <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="lp-pill">Cicatrização</a>
+        <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="lp-pill">Orçamento</a>
+      </div>
+    </nav>
+
+    <script>
+      // Escala o palco do topo (1430 px de largura no protótipo) para caber na tela.
+      (function () {
+        var hero = document.getElementById('inicio');
+        function fitLanding() { if (hero.offsetWidth) hero.style.setProperty('--k', Math.min(1, hero.offsetWidth / 1340)); }
+        if ('ResizeObserver' in window) new ResizeObserver(fitLanding).observe(hero); else addEventListener('resize', fitLanding);
+        fitLanding();
+        // Para as voltas do anel e a musa flutuando quando o topo sai da tela
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { hero.classList.toggle('lp-off', !e[0].isIntersecting); }).observe(hero);
+      })();
+    </script>
+  </div>
+
   <!-- ===================================================================
        PÁGINA 1: #home (Página Inicial: Portfólio + Sobre Mim + Locais)
   ==================================================================== -->
@@ -1111,72 +1238,6 @@
     </button>
   </div>
 
-  <!-- BARRA DE STATUS SUPERIOR (protótipo) -->
-    <div class="lp-topbar">
-      <span class="lp-dot" aria-hidden="true"></span>
-      <span>ESTÚDIO EXCLUSIVO EM SÃO JOSÉ - SC</span>
-      <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Morgan (@_morgantattoo)">
-        <svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>
-      </a>
-    </div>
-
-    <!-- 1. TOPO DO PROTÓTIPO: cruzes, anel de espinhos, musa e o nome.
-         O palco tem 1430 x 706 px e é escalado para a largura da tela (fitLanding). -->
-    <div id="inicio" class="lp-hero">
-      <div class="lp-stage" aria-hidden="true">
-        <img class="lp-fundo" src="./assets/img/landing/fundo.webp" alt="" decoding="async">
-        <i class="lp-m lp-anel-grande"></i>
-        <i class="lp-glow lp-g1"></i><i class="lp-glow lp-g2"></i><i class="lp-glow lp-g3"></i><i class="lp-glow lp-g4"></i>
-        <i class="lp-pontos"></i>
-        <i class="lp-portao lp-portao-hero"></i>
-        <svg class="lp-espiral"><use href="#i-spiral"/></svg>
-        <i class="lp-musa"><i class="lp-m"></i></i>
-        <i class="lp-m lp-anel"></i>
-        <i class="lp-m lp-cruz lp-c1"></i><i class="lp-m lp-cruz lp-c2"></i><i class="lp-m lp-cruz lp-c2"></i><i class="lp-m lp-cruz lp-c3"></i>
-        <i class="lp-par lp-p1"><i class="lp-m lp-cruz"></i><i class="lp-m lp-cruz lp-fill"></i></i>
-        <i class="lp-par lp-p2"><i class="lp-m lp-cruz"></i><i class="lp-m lp-cruz lp-fill"></i></i>
-        <span class="lp-titulo">m  o  r  g  a  n</span>
-        <span class="lp-titulo-2">t     a     t     t     o     o</span>
-        <span class="lp-arroba">@_morgantattoo</span>
-      </div>
-      <h1 class="lp-sr">Morgan Tattoo (@_morgantattoo)</h1>
-    </div>
-
-    <!-- Faixa de estilos deslizando devagar (a segunda metade repete a primeira para o loop não ter emenda) -->
-    <div class="lp-faixa">
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>blackwork</span><b>✦</b><span>bold line</span><b>✦</b><span>manga style</span><b>✦</b><span>cybersigilism</span><b>✦</b><span>lettering</span><b>✦</b><span>flashes</span><b>✦</b>
-          <span>blackwork</span><b>✦</b><span>bold line</span><b>✦</b><span>manga style</span><b>✦</b><span>cybersigilism</span><b>✦</b><span>lettering</span><b>✦</b><span>flashes</span><b>✦</b>
-        </div>
-      </div>
-      <div class="moon-phases lp-luas" aria-hidden="true"><i class="moon m0"></i><i class="moon m1"></i><i class="moon m2"></i><i class="moon m3"></i><i class="moon m4"></i><i class="moon m5"></i><i class="moon m6"></i><i class="moon m7"></i><i class="moon m8"></i></div>
-    </div>
-
-    <!-- 2. MENU DO PROTÓTIPO: botões brancos sobre faixas de filigrana -->
-    <nav class="lp-menu has-art" aria-label="Navegação Principal">
-      <i class="fili fili-tl" aria-hidden="true"></i><i class="fili fili-tr fili-sm" aria-hidden="true"></i>
-      <div class="lp-linha">
-        <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="lp-pill">Início</a>
-        <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="lp-pill">Provador</a>
-        <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="lp-pill">Artes</a>
-      </div>
-      <div class="lp-linha lp-linha-2">
-        <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="lp-pill">Cicatrização</a>
-        <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="lp-pill">Orçamento</a>
-      </div>
-    </nav>
-
-    <script>
-      // Escala o palco do topo (1430 px de largura no protótipo) para caber na tela.
-      (function () {
-        var hero = document.getElementById('inicio');
-        function fitLanding() { if (hero.offsetWidth) hero.style.setProperty('--k', Math.min(1, hero.offsetWidth / 1340)); }
-        if ('ResizeObserver' in window) new ResizeObserver(fitLanding).observe(hero); else addEventListener('resize', fitLanding);
-        fitLanding();
-      })();
-    </script>
-
     <!-- SEÇÃO PORTFÓLIO (obras realizadas na página inicial) -->
     <div id="portfolio" class="py-16 px-4 border-b border-white/10 has-art">
       <i class="fili fili-tl" aria-hidden="true"></i><i class="fili fili-br fili-sm" aria-hidden="true"></i>
@@ -1225,8 +1286,8 @@
     <!-- Fim da página inicial: arco do portão (protótipo) e seta para os flashes -->
     <div class="lp-fim">
       <i class="lp-portao" aria-hidden="true"></i>
-      <a href="#flashes" onclick="showPage('flashes'); return false;" class="text-mist hover:text-alabaster transition" aria-label="Ver as artes (flashes)">
-        <svg class="w-8 h-8 animate-bounce" style="width:58px;height:58px" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <a href="#flashes" onclick="showPage('flashes'); return false;" aria-label="Ver as artes (flashes)" class="lp-seta">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
         </svg>
       </a>
@@ -1238,42 +1299,6 @@
        PÁGINA 2: #flashes (Flashes Disponíveis)
   ==================================================================== -->
   <section id="page-flashes" class="page-section hidden">
-    <!-- Header menu sticky no topo da página Flashes -->
-    <header class="sticky top-3 z-50 px-3 sm:px-6 my-2">
-      <div class="max-w-4xl mx-auto backdrop-blur-xl bg-charcoal/90 border border-white/20 rounded-sm px-3 sm:px-5 py-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] flex items-center justify-between gap-2">
-        
-        <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" class="nav-insta" aria-label="Instagram da Morgan (@_morgantattoo)">
-          <svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg><span class="nav-insta-txt">_morgantattoo</span>
-        </a>
-
-        <a href="#home" onclick="showPage('home'); return false;" class="nav-logo" aria-label="Morgan Tattoo: página inicial">
-          <img src="./assets/img/logo3ideia4.png" alt="" width="40" height="40" decoding="async">
-        </a>
-
-        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" aria-label="Navegação Principal">
-          <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Início
-          </a>
-          <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="nav-pill active px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-bolt"/></svg> Flashes
-          </a>
-          <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="nav-pill text-mist hover:text-alabaster px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-moon"/></svg> Provador
-          </a>
-          <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Orçamento
-          </a>
-          <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Pós-Tattoo
-          </a>
-        </nav>
-
-        <a href="#orcamento" onclick="showPage('orcamento'); return false;" class="bg-alabaster text-obsidian hover:bg-white px-3 py-1.5 rounded-sm font-serif lowercase tracking-[0.16em] text-xs sm:text-sm font-bold transition shrink-0 flex items-center gap-1">
-          <span>agendar</span>
-          <svg class="ico text-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-      </div>
-    </header>
 
     <!-- Catálogo de Flashes -->
     <div id="flashes" class="py-16 px-4 border-b border-white/10 has-art">
@@ -1294,14 +1319,10 @@
     </div>
 
     <!-- Seta para próxima página (#orcamento) -->
-    <div class="flex justify-center py-12">
-      <a href="#orcamento" onclick="showPage('orcamento'); return false;" 
-         class="flex flex-col items-center gap-2 text-mist hover:text-alabaster transition group cursor-pointer"
-         aria-label="Ir para Orçamento Simulado">
-        <span class="text-xs font-mono uppercase tracking-widest opacity-60 group-hover:opacity-100 transition">orçamento</span>
-        <svg class="w-8 h-8 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
-        </svg>
+    <div class="lp-fim">
+      <i class="lp-portao" aria-hidden="true"></i>
+      <a href="#orcamento" onclick="showPage('orcamento'); return false;" aria-label="Ir para Orçamento Simulado" class="lp-seta">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/></svg>
       </a>
     </div>
   </section>
@@ -1311,42 +1332,6 @@
        PÁGINA 3: #orcamento (Simulador de Orçamento & Agendamento)
   ==================================================================== -->
   <section id="page-orcamento" class="page-section hidden">
-    <!-- Header menu sticky no topo da página Orçamento -->
-    <header class="sticky top-3 z-50 px-3 sm:px-6 my-2">
-      <div class="max-w-4xl mx-auto backdrop-blur-xl bg-charcoal/90 border border-white/20 rounded-sm px-3 sm:px-5 py-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] flex items-center justify-between gap-2">
-        
-        <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" class="nav-insta" aria-label="Instagram da Morgan (@_morgantattoo)">
-          <svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg><span class="nav-insta-txt">_morgantattoo</span>
-        </a>
-
-        <a href="#home" onclick="showPage('home'); return false;" class="nav-logo" aria-label="Morgan Tattoo: página inicial">
-          <img src="./assets/img/logo3ideia4.png" alt="" width="40" height="40" decoding="async">
-        </a>
-
-        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" aria-label="Navegação Principal">
-          <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Início
-          </a>
-          <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-bolt"/></svg> Flashes
-          </a>
-          <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-moon"/></svg> Provador
-          </a>
-          <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="nav-pill active px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider transition whitespace-nowrap">
-            Orçamento
-          </a>
-          <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Pós-Tattoo
-          </a>
-        </nav>
-
-        <a href="#orcamento" onclick="showPage('orcamento'); return false;" class="bg-alabaster text-obsidian hover:bg-white px-3 py-1.5 rounded-sm font-serif lowercase tracking-[0.16em] text-xs sm:text-sm font-bold transition shrink-0 flex items-center gap-1">
-          <span>agendar</span>
-          <svg class="ico text-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-      </div>
-    </header>
 
     <!-- Simulador de Orçamento & Agendamento -->
     <div id="orcamento" class="py-16 px-4 border-b border-white/10 bg-charcoal/40 has-art">
@@ -1514,14 +1499,10 @@
     </div>
 
     <!-- Seta para próxima página (#cuidados) -->
-    <div class="flex justify-center py-12">
-      <a href="#cuidados" onclick="showPage('cuidados'); return false;" 
-         class="flex flex-col items-center gap-2 text-mist hover:text-alabaster transition group cursor-pointer"
-         aria-label="Ir para Cuidados Pós-Tattoo">
-        <span class="text-xs font-mono uppercase tracking-widest opacity-60 group-hover:opacity-100 transition">cuidados pós-tattoo</span>
-        <svg class="w-8 h-8 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
-        </svg>
+    <div class="lp-fim">
+      <i class="lp-portao" aria-hidden="true"></i>
+      <a href="#cuidados" onclick="showPage('cuidados'); return false;" aria-label="Ir para Cuidados Pós-Tattoo" class="lp-seta">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/></svg>
       </a>
     </div>
   </section>
@@ -1532,42 +1513,6 @@
        Tudo acontece no navegador: a foto não é enviada nem guardada.
   ==================================================================== -->
   <section id="page-provador" class="page-section hidden">
-    <!-- Header menu sticky no topo da página Provador -->
-    <header class="sticky top-3 z-50 px-3 sm:px-6 my-2">
-      <div class="max-w-4xl mx-auto backdrop-blur-xl bg-charcoal/90 border border-white/20 rounded-sm px-3 sm:px-5 py-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] flex items-center justify-between gap-2">
-        
-        <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" class="nav-insta" aria-label="Instagram da Morgan (@_morgantattoo)">
-          <svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg><span class="nav-insta-txt">_morgantattoo</span>
-        </a>
-
-        <a href="#home" onclick="showPage('home'); return false;" class="nav-logo" aria-label="Morgan Tattoo: página inicial">
-          <img src="./assets/img/logo3ideia4.png" alt="" width="40" height="40" decoding="async">
-        </a>
-
-        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" aria-label="Navegação Principal">
-          <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Início
-          </a>
-          <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-bolt"/></svg> Flashes
-          </a>
-          <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-moon"/></svg> Provador
-          </a>
-          <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Orçamento
-          </a>
-          <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="nav-pill active px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider transition whitespace-nowrap">
-            Pós-Tattoo
-          </a>
-        </nav>
-
-        <a href="#orcamento" onclick="showPage('orcamento'); return false;" class="bg-alabaster text-obsidian hover:bg-white px-3 py-1.5 rounded-sm font-serif lowercase tracking-[0.16em] text-xs sm:text-sm font-bold transition shrink-0 flex items-center gap-1">
-          <span>agendar</span>
-          <svg class="ico text-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-      </div>
-    </header>
 
     <div id="provador" class="py-16 px-4 border-b border-white/10 has-art">
       <i class="fili fili-tl fili-sm" aria-hidden="true"></i><i class="fili fili-br fili-sm" aria-hidden="true"></i>
@@ -1668,42 +1613,6 @@
        PÁGINA 4: #cuidados (Cuidados Pós-Tattoo)
   ==================================================================== -->
   <section id="page-cuidados" class="page-section hidden">
-    <!-- Header menu sticky no topo da página Cuidados -->
-    <header class="sticky top-3 z-50 px-3 sm:px-6 my-2">
-      <div class="max-w-4xl mx-auto backdrop-blur-xl bg-charcoal/90 border border-white/20 rounded-sm px-3 sm:px-5 py-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] flex items-center justify-between gap-2">
-        
-        <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" class="nav-insta" aria-label="Instagram da Morgan (@_morgantattoo)">
-          <svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg><span class="nav-insta-txt">_morgantattoo</span>
-        </a>
-
-        <a href="#home" onclick="showPage('home'); return false;" class="nav-logo" aria-label="Morgan Tattoo: página inicial">
-          <img src="./assets/img/logo3ideia4.png" alt="" width="40" height="40" decoding="async">
-        </a>
-
-        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" aria-label="Navegação Principal">
-          <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Início
-          </a>
-          <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-bolt"/></svg> Flashes
-          </a>
-          <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-moon"/></svg> Provador
-          </a>
-          <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Orçamento
-          </a>
-          <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="nav-pill active px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider transition whitespace-nowrap">
-            Pós-Tattoo
-          </a>
-        </nav>
-
-        <a href="#orcamento" onclick="showPage('orcamento'); return false;" class="bg-alabaster text-obsidian hover:bg-white px-3 py-1.5 rounded-sm font-serif lowercase tracking-[0.16em] text-xs sm:text-sm font-bold transition shrink-0 flex items-center gap-1">
-          <span>agendar</span>
-          <svg class="ico text-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-      </div>
-    </header>
 
     <!-- Cards de cuidados -->
     <div id="cuidados" class="py-16 px-4 border-b border-white/10 bg-charcoal/30 has-art">
@@ -1738,14 +1647,10 @@
     </div>
 
     <!-- Seta voltando ao início (#home) -->
-    <div class="flex justify-center py-12">
-      <a href="#home" onclick="showPage('home'); return false;" 
-         class="flex flex-col items-center gap-2 text-mist hover:text-alabaster transition group cursor-pointer"
-         aria-label="Voltar ao início">
-        <svg class="w-8 h-8 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 15l7-7 7 7"/>
-        </svg>
-        <span class="text-xs font-mono uppercase tracking-widest opacity-60 group-hover:opacity-100 transition">voltar ao início</span>
+    <div class="lp-fim">
+      <i class="lp-portao" aria-hidden="true"></i>
+      <a href="#home" onclick="showPage('home'); return false;" aria-label="Voltar ao início" class="lp-seta">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 15l7-7 7 7"/></svg>
       </a>
     </div>
   </section>
@@ -1777,6 +1682,23 @@
       return VALID_PAGES.includes(pageId) ? pageId : 'home';
     }
 
+    // Marca o botão da página atual no menu do topo
+    function markNav(page) {
+      document.querySelectorAll('.lp-pill').forEach(pill => {
+        const on = pill.dataset.page === page;
+        pill.classList.toggle('is-active', on);
+        if (on) pill.setAttribute('aria-current', 'page'); else pill.removeAttribute('aria-current');
+      });
+      const sec = document.getElementById('page-' + page);
+      if (sec) { sec.classList.remove('lp-entra'); void sec.offsetWidth; sec.classList.add('lp-entra'); }
+    }
+    function scrollToMenu() {
+      const menu = document.querySelector('.lp-menu');
+      if (!menu) return;
+      const y = menu.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > y) window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+
     function showPage(pageId) {
       const targetPage = normalizePageId(pageId);
       setTimeout(() => document.querySelectorAll('.rv:not(.rv-in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.width && r.top < innerHeight) el.classList.add('rv-in'); }), 700);
@@ -1796,18 +1718,10 @@
       }
 
       // Atualiza menu ativo em todos os cabeçalhos
-      document.querySelectorAll('.nav-pill').forEach(pill => {
-        const isActive = pill.dataset.page === targetPage;
-        pill.classList.toggle('active', isActive);
-        if (isActive) {
-          pill.classList.remove('text-mist');
-        } else {
-          pill.classList.add('text-mist');
-        }
-      });
+      markNav(targetPage);
 
-      // Scroll suave para o topo
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // O topo fica; se a pessoa já desceu, volta só até o menu
+      scrollToMenu();
     }
 
     // Navegação via botão Voltar / Avançar do navegador
@@ -1818,16 +1732,8 @@
       if (activeEl) {
         activeEl.classList.remove('hidden');
       }
-      document.querySelectorAll('.nav-pill').forEach(pill => {
-        const isActive = pill.dataset.page === hash;
-        pill.classList.toggle('active', isActive);
-        if (isActive) {
-          pill.classList.remove('text-mist');
-        } else {
-          pill.classList.add('text-mist');
-        }
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      markNav(hash);
+      scrollToMenu();
     });
 
 
