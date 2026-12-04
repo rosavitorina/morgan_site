@@ -747,6 +747,7 @@
     .lp-titulo-2 { left: 182px; top: 521px; width: 1068px; height: 96px; display: flex !important; align-items: center; white-space: pre; font: 700 80px/1.2 'Cormorant Garamond', serif; letter-spacing: 13.1px; color: #fff; }
     .lp-arroba { left: 503px; top: 622px; width: 436px; height: 63px; white-space: pre; font: 400 49.5px/1.5 'JetBrains Mono', monospace; color: #9a9aa8; }
     @keyframes lpFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+    @keyframes lpFloatCalmo { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 
     /* Faixa de estilos e luas */
     .lp-faixa { border-top: 1px solid rgba(255, 255, 255, .08); }
@@ -864,6 +865,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .lp-stage, .lp-stage * { animation: lpFade .6s ease-out both !important; }
+      /* Versão calma: sem abertura desenhada nem giro, mas a logo inteira flutua de leve e devagar */
+      .lp-stage .lp-musa, .lp-stage .lp-anel, .lp-stage .lp-pontos { animation: lpFade .6s ease-out both, lpFloatCalmo 9s ease-in-out .6s infinite !important; }
       .lp-espiral { stroke-dasharray: none; }
       .page-section.lp-entra > :not(.fixed) { animation: lpFade .25s ease-out both; }
       .lp-seta svg { animation: none; }
