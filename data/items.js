@@ -76,67 +76,67 @@ window.SITE_ITEMS = {
     {
       "id": "PORT-1793328985983",
       "url": "http://instagram.com/p/DTgdU18jlMd/",
-      "imageUrl": "./assets/img/portfolio/letrasbarriga.png",
+      "imageUrl": "./assets/img/portfolio/letrasbarriga.webp",
       "caption": "𝔰𝔯𝔯𝔶 𝔣𝔯 𝔭𝔯𝔱𝔶 𝔯𝔠𝔨𝔦𝔫𝔤"
     },
     {
       "id": "PORT-1793328851430",
       "url": "https://www.instagram.com/p/C-LUNSvJHRU/",
-      "imageUrl": "./assets/img/portfolio/letrascostela.png",
+      "imageUrl": "./assets/img/portfolio/letrascostela.webp",
       "caption": "𝖗𝖊𝖒𝖊𝖒𝖇𝖊𝖗 𝖞𝖔𝖚'𝖗𝖊 𝖆 𝖒𝖔𝖗𝖙𝖆𝖑 #mementomori #fineline #font #typewriter"
     },
     {
       "id": "PORT-1793328733364",
       "url": "https://www.instagram.com/p/DKkPqMdO41l/",
-      "imageUrl": "./assets/img/portfolio/tribalmao.png",
+      "imageUrl": "./assets/img/portfolio/tribalmao.webp",
       "caption": "ORIGINAL CONCEPT ☆☆☆☆  #blackworktattoo #tattooflash #finelinetattoo #goth #cybertribal #cybersigilism #neotribal"
     },
     {
       "id": "PORT-1793328682072",
       "url": "https://www.instagram.com/p/DVjp3tIjvS8/",
-      "imageUrl": "./assets/img/portfolio/tribalcoxa.png",
+      "imageUrl": "./assets/img/portfolio/tribalcoxa.webp",
       "caption": "💟𝖈𝖞𝖇𝖊𝖗𝖘𝖎𝖌𝖎𝖑𝖎𝖘𝖒💟"
     },
     {
       "id": "PORT-1793328634042",
       "url": "https://www.instagram.com/p/DKiHU9_OzV5/?img_index=1",
-      "imageUrl": "./assets/img/portfolio/tribalcanela.png",
+      "imageUrl": "./assets/img/portfolio/tribalcanela.webp",
       "caption": "⋆˖⁺‧₊☽ ORIGINAL CONCEPT ☾₊‧⁺˖⋆ #traditionaltattoo #blackworktattoo #tattooflash #finelinetattoo #goth #cybertribal #cybersigilism #neotribal"
     },
     {
       "id": "PORT-1793328561645",
       "url": "https://www.instagram.com/p/C-TNdHEy2NB/?img_index=1",
-      "imageUrl": "./assets/img/portfolio/simbolopeito.png",
+      "imageUrl": "./assets/img/portfolio/simbolopeito.webp",
       "caption": "PENTAGRAMA SUPERNATURAL . ࣪𖤐 + cicatrizando #supernatural #samwinchester #deanwinchester #supernaturalfamily #supernaturaltattoo"
     },
     {
       "id": "PORT-1793328467047",
       "url": "https://www.instagram.com/p/C_ihtQfp4ut/",
-      "imageUrl": "./assets/img/portfolio/cruzpescoco.png",
+      "imageUrl": "./assets/img/portfolio/cruzpescoco.webp",
       "caption": "NEOCRUZ ༺♱༻ (design autoral) #neotribal #cybersigilism #cybertribal #originalart #autoral #necktattoo"
     },
     {
       "id": "PORT-1793328382834",
       "url": "https://www.instagram.com/p/DHv4Z1tO5OZ/?utm_source=ig_web_copy_link&srtk=MzRlODBiNWFlZA==",
-      "imageUrl": "./assets/img/portfolio/blackbraco.png",
+      "imageUrl": "./assets/img/portfolio/blackbraco.webp",
       "caption": "CEIFADOR🏴‍☠️ / 360°/ cicatrizando #tattoo #tattoodesign #tattooinspiration #darktattoo #goth #grimreaper"
     },
     {
       "id": "PORT-1793328010532",
       "url": "https://www.instagram.com/p/DEDRhrJv2Sn/?utm_source=ig_web_copy_link&obrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==",
-      "imageUrl": "./assets/img/portfolio/animebarriga.png",
+      "imageUrl": "./assets/img/portfolio/animebarriga.webp",
       "caption": "💀 #animetattoo #anime #manga #mangaart"
     },
     {
       "id": "PORT-1793327390590",
       "url": "https://www.instagram.com/p/DWCm-xoDuLZ/?utm_source=ig_web_copy_link&cplk=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==",
-      "imageUrl": "./assets/img/portfolio/tribalperna.png",
+      "imageUrl": "./assets/img/portfolio/tribalperna.webp",
       "caption": "༺𓆩𝔢𝔱𝔥𝔢𝔯𝔢𝔞𝔩𓆪༻⋆ #cybersigilism ##neotribal #tattoo #tattoodesign"
     },
     {
       "id": "PORT-1793324043925",
       "url": "https://www.instagram.com/p/DcjBmE5sKAM/",
-      "imageUrl": "./assets/img/portfolio/dragao.png",
+      "imageUrl": "./assets/img/portfolio/dragao.webp",
       "caption": "‿̩͙⊱༒︎༻𝔯𝔢𝔡 𝔡𝔯𝔞𝔤𝔬𝔫༺༒︎⊰‿̩͙"
     }
   ]
