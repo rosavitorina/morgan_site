@@ -746,7 +746,14 @@
 
     /* Faixa de estilos e luas */
     .lp-faixa { border-top: 1px solid rgba(255, 255, 255, .08); }
-    .lp-faixa .marquee { margin-inline: 0; }
+    /* Faixa como no protótipo: sem esmaecer nas pontas, palavras mais espaçadas, sempre deslizando */
+    .lp-faixa .marquee { margin-inline: 0; -webkit-mask-image: none; mask-image: none; }
+    .lp-faixa .marquee-track { gap: 2rem; animation: lpMarquee 26s linear infinite; }
+    .lp-faixa .marquee:hover .marquee-track { animation-play-state: running; }
+    @media (hover: hover) and (pointer: fine) { .lp-faixa .marquee:hover .marquee-track { animation-play-state: paused; } }
+    @keyframes lpMarquee { to { transform: translateX(calc(-50% - 1rem)); } }
+    /* Com "reduzir movimento" ligado ela continua, só que bem devagar */
+    @media (prefers-reduced-motion: reduce) { .lp-faixa .marquee-track { animation: lpMarquee 80s linear infinite !important; } }
     .lp-luas { padding-block: 10px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
 
     /* Menu: botões brancos sobre faixas de filigrana (laço) */
