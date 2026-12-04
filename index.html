@@ -871,6 +871,17 @@
       .page-section.lp-entra > :not(.fixed) { animation: lpFade .25s ease-out both; }
       .lp-seta svg { animation: none; }
     }
+
+    /* Portfólio em grade compacta (cabe 40+ posts): 3 colunas no celular, 4 no tablet, 5 no PC */
+    #portfolioGrid.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { #portfolioGrid.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+    @media (min-width: 1024px) { #portfolioGrid.grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } }
+    .pf-tile { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: #101015; border: 1px solid rgba(255, 255, 255, .1); cursor: zoom-in; padding: 0; }
+    .pf-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--lp-ease, ease), filter .3s; filter: saturate(.92); }
+    .pf-tile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(123, 163, 216, 0); transition: box-shadow .25s; pointer-events: none; }
+    .pf-tile:hover img, .pf-tile:focus-visible img { transform: scale(1.06); filter: saturate(1); }
+    .pf-tile:hover::after, .pf-tile:focus-visible::after { box-shadow: inset 0 0 0 1px rgba(123, 163, 216, .7); }
+    .pf-vazio { display: grid; place-items: center; padding: 8px; text-align: center; font: 400 11px/1.4 'JetBrains Mono', monospace; color: #9a9aa8; cursor: default; }
   </style>
 </head>
 <body class="antialiased selection:bg-alabaster selection:text-obsidian">
@@ -1798,13 +1809,14 @@
 
     // 3. Dados dos Flashes e Portfólio
     // As imagens foram para assets/img. Corrige caminhos antigos salvos no navegador pelo painel.
-    const OLD_PORTFOLIO_IMAGES = ['animebarriga.png', 'blackbraco.png', 'cruzpescoco.png', 'dragao.png', 'letrasbarriga.png', 'letrascostela.png', 'simbolopeito.png', 'tribalcanela.png', 'tribalcoxa.png', 'tribalmao.png'];
+    const OLD_PORTFOLIO_IMAGES = ['animebarriga.png', 'blackbraco.png', 'cruzpescoco.png', 'dragao.png', 'letrasbarriga.png', 'letrascostela.png', 'simbolopeito.png', 'tribalcanela.png', 'tribalcoxa.png', 'tribalmao.png', 'tribalperna.png'];
 
     function fixOldImagePath(url) {
       if (typeof url !== 'string') return url;
-      const name = url.replace('./', '').replace('portfolio_images/', '');
+      const name = url.replace('./', '').replace('portfolio_images/', '').replace('assets/img/portfolio/', '');
       if (name === 'costasideia2.png') return './assets/img/flashes/costasideia2.png';
-      return OLD_PORTFOLIO_IMAGES.includes(name) ? `./assets/img/portfolio/${name}` : url;
+      // As fotos do portfólio viraram WebP (dez/2026)
+      return OLD_PORTFOLIO_IMAGES.includes(name) ? `./assets/img/portfolio/${name.replace(/\.png$/, '.webp')}` : url;
     }
 
     // Conteúdo publicado: vem de data/items.js (gravado pelo botão "Salvar no site").
@@ -2015,6 +2027,12 @@
       renderFlashes();
     }
 
+    // Miniatura da grade: fotos em assets/img/portfolio/ têm uma versão leve em portfolio/mini/ (WebP)
+    function portfolioThumb(url) {
+      const m = /^\.\/assets\/img\/portfolio\/([^/]+)\.(png|jpe?g|webp)$/i.exec(url || '');
+      return m ? './assets/img/portfolio/mini/' + m[1] + '.webp' : url;
+    }
+
     function renderPortfolio() {
       const grid = document.getElementById('portfolioGrid');
       if (!grid) return;
@@ -2023,29 +2041,18 @@
         return;
       }
 
+      // Grade compacta: só a miniatura; legenda e link aparecem ao abrir a foto
       grid.innerHTML = PORTFOLIO.map(post => {
         const source = getPortfolioUrlType(post.url);
         const imageSource = post.imageUrl ? getPortfolioUrlType(post.imageUrl) : (source?.type === 'image' ? source : null);
-        const media = imageSource
-          ? `<div data-id="${escapeHtml(post.id)}" onclick="openPortfolioLightbox(this.dataset.id)" class="group relative block aspect-square bg-obsidian cursor-pointer overflow-hidden" title="Clique para expandir">
-              <img src="${escapeHtml(imageSource.url)}" alt="${escapeHtml(post.caption || 'Trabalho do portfólio')}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
-              <span class="hidden absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-sm text-mist">Não foi possível carregar a imagem.<span class="navy-glow-text">Abrir imagem ↗</span></span>
-              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span class="bg-obsidian/90 text-xs font-mono text-alabaster px-3 py-1.5 rounded-sm border border-white/20 flex items-center gap-1.5 shadow-xl">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
-                  ver detalhes
-                </span>
-              </div>
-            </div>`
-          : `<div class="flex aspect-[4/5] flex-col items-center justify-center gap-4 bg-charcoal p-6 text-center">
-              <span class="font-serif text-2xl text-alabaster">${escapeHtml(post.caption || 'Foto não disponível')}</span>
-              <span class="text-xs text-mist">Adicione a URL direta da foto para exibi-la no site.</span>
-            </div>`;
-        return `
-          <article class="bg-charcoal border border-white/15 hover:border-white/40 transition-colors duration-300 rounded-sm overflow-hidden">
-            ${media}
-            ${post.caption ? `<p class="p-4 text-sm leading-relaxed text-alabaster"><span class="cap-clamp">${escapeHtml(post.caption)}</span></p>` : ''}
-          </article>`;
+        const label = escapeHtml(post.caption || 'Trabalho do portfólio');
+        if (!imageSource) {
+          return `<div class="pf-tile pf-vazio"><span>${escapeHtml(post.caption || 'Foto não disponível')}</span></div>`;
+        }
+        const full = imageSource.url;
+        return `<button type="button" class="pf-tile" data-id="${escapeHtml(post.id)}" onclick="openPortfolioLightbox(this.dataset.id)" aria-label="Abrir foto: ${label}">
+            <img src="${escapeHtml(portfolioThumb(full))}" data-full="${escapeHtml(full)}" onerror="this.onerror=null; this.src=this.dataset.full" alt="${label}" loading="lazy" decoding="async">
+          </button>`;
       }).join('');
       revealIn(grid);
     }
@@ -2815,7 +2822,13 @@
           </a>
         `;
       } else {
-        actionEl.innerHTML = '';
+        // Posts sem link da publicação levam ao perfil
+        actionEl.innerHTML = `
+          <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/20 hover:border-alabaster bg-charcoal/90 text-alabaster px-4 py-2 rounded-sm text-xs font-mono transition">
+            <svg class="ico text-sm" aria-hidden="true"><use href="#i-insta"/></svg>
+            <span>Ver mais no Instagram ↗</span>
+          </a>
+        `;
       }
 
       const modal = document.getElementById('imageLightboxModal');
