@@ -756,23 +756,46 @@
     @media (prefers-reduced-motion: reduce) { .lp-faixa .marquee-track { animation: lpMarquee 80s linear infinite !important; } }
     .lp-luas { padding-block: 10px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
 
-    /* Menu: botões brancos sobre faixas de filigrana (laço) */
-    .lp-menu { padding: 50px 16px 44px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-    .lp-linha {
-      --h: clamp(46px, 5.7vw, 81px); position: relative; height: var(--h); max-width: 1122px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-around; background: radial-gradient(circle at 50% 50%, #16172c, #100e16);
-    }
-    .lp-linha::before {
-      content: ''; position: absolute; inset: 0; background: #e5e7eb; pointer-events: none;
-      -webkit-mask: url(./assets/img/landing/laco-h.webp) center / calc(var(--h) * 2.47) 100% repeat-x; mask: url(./assets/img/landing/laco-h.webp) center / calc(var(--h) * 2.47) 100% repeat-x;
-    }
-    .lp-linha-2 { --h: clamp(34px, 3.8vw, 54px); max-width: 938px; margin-top: calc(var(--h) * -.2); justify-content: space-evenly; }
+    /* Menu: faixas com o laço montado como no protótipo (3 peças por metade, metades espelhadas).
+       O quadro tem 1122 x 81 px (linha 1) e é escalado por --s, calculado no fitLanding. */
+    .lp-menu { --s: .5; --laco: url(./assets/img/landing/laco.webp); padding: 50px 16px 44px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+    .lp-faixa-menu { position: relative; margin: 0 auto; width: calc(1122px * var(--s)); height: calc(81px * var(--s)); background: radial-gradient(circle at 50% 50%, #16172c, #100e16); }
+    .lp-f2 { width: calc(938px * var(--s)); height: calc(54px * var(--s)); margin-top: calc(-11px * var(--s)); }
+    .lp-f3 { margin-top: calc(17px * var(--s)); opacity: .1; }
+    .lp-laco { position: absolute; left: 0; top: 0; width: 1122px; height: 81px; transform-origin: 0 0; transform: scale(var(--s)); pointer-events: none; overflow: visible; }
+    .lp-f2 .lp-laco { transform: scale(calc(var(--s) * .836007), calc(var(--s) * .666667)); }
+    .lp-laco i { position: absolute; display: block; }
+    .lp-laco-meia { top: -251px; width: 80px; height: 583px; }
+    .lp-laco-a { left: 790px; transform: rotate(-90deg); }
+    .lp-laco-b { left: 252px; transform: rotate(90deg) scale(-1, 1); }
+    .lp-laco-col { left: 0; top: 0; width: 75px; height: 637px; transform-origin: 0 0; transform: scale(1.066667, .915228); }
+    .lp-laco-t { left: 0; width: 75px; height: 218px; background: #e5e7eb; -webkit-mask: var(--laco) center / 100% 100% no-repeat; mask: var(--laco) center / 100% 100% no-repeat; }
+    .lp-laco-t:nth-child(2) { top: 218px; } .lp-laco-t:nth-child(3) { top: 419px; }
+
+    /* Botões: prata com brilho em cima, contorno fino escuro e um anel claro por fora */
     .lp-pill {
-      position: relative; z-index: 1; padding: .22em .42em; border-radius: 999px; background: #f4f4f6; color: #070709;
-      font: 600 clamp(13px, 1.5vw, 21.2px)/1.3 'Cinzel', serif; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
-      transition: box-shadow .2s, transform .2s;
+      position: absolute; z-index: 1; left: var(--x); top: 50%; transform: translate(-50%, -50%);
+      padding: .3em .62em .26em; border-radius: 999px; white-space: nowrap;
+      font: 600 clamp(11px, 1.42vw, 19px)/1.2 'Cinzel', serif; letter-spacing: .07em; text-transform: uppercase; color: #0d0d14;
+      background: linear-gradient(180deg, #ffffff 0%, #eceef5 48%, #c9cddb 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 1px rgba(40, 44, 70, .35), 0 0 0 1px #07070b, 0 0 0 2px rgba(214, 222, 240, .32), 0 6px 14px -6px rgba(0, 0, 0, .9);
+      transition: background .25s, color .25s, box-shadow .25s, transform .15s var(--lp-ease, ease);
     }
-    .lp-pill:hover, .lp-pill:focus-visible { box-shadow: 0 0 0 2px #070709, 0 0 0 3px rgba(123, 163, 216, .8), 0 0 18px rgba(123, 163, 216, .55); transform: translateY(-1px); outline: none; }
+    .lp-pill:hover, .lp-pill:focus-visible { outline: none; transform: translate(-50%, calc(-50% - 1px)); background: linear-gradient(180deg, #fff 0%, #f6f7fb 50%, #d9dceb 100%); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgba(40, 44, 70, .3), 0 0 0 1px #07070b, 0 0 0 2px rgba(123, 163, 216, .75), 0 8px 18px -6px rgba(0, 0, 0, .9); }
+    .lp-pill:active { transform: translate(-50%, -50%) scale(.96); }
+    .lp-pill.is-active { color: #eef0f7; background: linear-gradient(180deg, #1d2036 0%, #0c0d16 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(232, 236, 246, .85), 0 0 0 3px rgba(7, 7, 11, .9), 0 0 0 4px rgba(123, 163, 216, .5), 0 6px 14px -6px rgba(0, 0, 0, .9); }
+    @media (max-width: 639px) {
+      .lp-menu { padding: 28px 8px 26px; }
+      .lp-f2 { margin-top: 10px; }
+      .lp-f3 { display: none; }
+      .lp-pill { font-size: 10.5px; letter-spacing: .05em; padding: .32em .5em .28em; }
+    }
+
+    /* @_morgantattoo: link para o Instagram, com o ícone ao lado */
+    .lp-stage .lp-arroba { left: 477px; width: auto; display: flex !important; align-items: center; gap: 16px; pointer-events: auto; color: #9a9aa8; text-decoration: none; transition: color .2s; }
+    .lp-arroba-ico { width: 44px; height: 44px; flex: none; }
+    .lp-arroba::after { content: ''; position: absolute; inset: -14px -20px; }
+    .lp-arroba:hover, .lp-arroba:focus-visible { color: #f4f4f6; }
 
     /* Fim da página inicial: arco do portão atrás da seta */
     .lp-fim { position: relative; height: clamp(150px, 14vw, 200px); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
@@ -816,9 +839,6 @@
     @keyframes lpEntra { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
 
     /* Botão da página atual: invertido (escuro com contorno claro) */
-    .lp-pill { transition: background-color .25s, color .25s, box-shadow .2s, transform .12s; }
-    .lp-pill.is-active { background: #070709; color: #f4f4f6; box-shadow: 0 0 0 1px rgba(244, 244, 246, .85), 0 0 16px rgba(123, 163, 216, .45); }
-    .lp-pill:active { transform: scale(.96); }
 
     /* Fim de cada página: seta sobre o portão */
     .lp-seta { color: #9a9aa8; display: block; transition: color .2s; }
@@ -1116,7 +1136,7 @@
         <i class="lp-par lp-p2"><i class="lp-m lp-cruz"></i><i class="lp-m lp-cruz lp-fill"></i></i>
         <span class="lp-titulo">m  o  r  g  a  n</span>
         <span class="lp-titulo-2">t     a     t     t     o     o</span>
-        <span class="lp-arroba">@_morgantattoo</span>
+        <a class="lp-arroba" href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Morgan (@_morgantattoo)"><svg class="lp-arroba-ico" aria-hidden="true"><use href="#i-insta"/></svg><span>@_morgantattoo</span></a>
       </div>
       <h1 class="lp-sr">Morgan Tattoo (@_morgantattoo)</h1>
     </div>
@@ -1132,25 +1152,32 @@
       <div class="moon-phases lp-luas" aria-hidden="true"><i class="moon m0"></i><i class="moon m1"></i><i class="moon m2"></i><i class="moon m3"></i><i class="moon m4"></i><i class="moon m5"></i><i class="moon m6"></i><i class="moon m7"></i><i class="moon m8"></i></div>
     </div>
 
-    <!-- 2. MENU DO PROTÓTIPO: botões brancos sobre faixas de filigrana -->
+    <!-- 2. MENU DO PROTÓTIPO: os laços e o degradê ficam onde estão no protótipo (quadro de 1122 px escalado por --s) -->
     <nav class="lp-menu has-art" aria-label="Navegação Principal">
       <i class="fili fili-tl" aria-hidden="true"></i><i class="fili fili-tr fili-sm" aria-hidden="true"></i>
-      <div class="lp-linha">
-        <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="lp-pill">Início</a>
-        <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="lp-pill">Provador</a>
-        <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="lp-pill">Artes</a>
+      <div class="lp-faixa-menu lp-f1">
+        <span class="lp-laco" aria-hidden="true"><i class="lp-laco-meia lp-laco-a"><i class="lp-laco-col"><i class="lp-laco-t"></i><i class="lp-laco-t"></i><i class="lp-laco-t"></i></i></i><i class="lp-laco-meia lp-laco-b"><i class="lp-laco-col"><i class="lp-laco-t"></i><i class="lp-laco-t"></i><i class="lp-laco-t"></i></i></i></span>
+        <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="lp-pill" style="--x:17.6%">Início</a>
+        <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="lp-pill" style="--x:49.8%">Provador</a>
+        <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="lp-pill" style="--x:81.9%">Artes</a>
       </div>
-      <div class="lp-linha lp-linha-2">
-        <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="lp-pill">Cicatrização</a>
-        <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="lp-pill">Orçamento</a>
+      <div class="lp-faixa-menu lp-f2">
+        <span class="lp-laco" aria-hidden="true"><i class="lp-laco-meia lp-laco-a"><i class="lp-laco-col"><i class="lp-laco-t"></i><i class="lp-laco-t"></i><i class="lp-laco-t"></i></i></i><i class="lp-laco-meia lp-laco-b"><i class="lp-laco-col"><i class="lp-laco-t"></i><i class="lp-laco-t"></i><i class="lp-laco-t"></i></i></i></span>
+        <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="lp-pill" style="--x:30.5%">Cicatrização</a>
+        <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="lp-pill" style="--x:70.4%">Orçamento</a>
       </div>
+      <div class="lp-faixa-menu lp-f2 lp-f3" aria-hidden="true"><span class="lp-laco" aria-hidden="true"><i class="lp-laco-meia lp-laco-a"><i class="lp-laco-col"><i class="lp-laco-t"></i><i class="lp-laco-t"></i><i class="lp-laco-t"></i></i></i><i class="lp-laco-meia lp-laco-b"><i class="lp-laco-col"><i class="lp-laco-t"></i><i class="lp-laco-t"></i><i class="lp-laco-t"></i></i></i></span></div>
     </nav>
 
     <script>
       // Escala o palco do topo (1430 px de largura no protótipo) para caber na tela.
       (function () {
         var hero = document.getElementById('inicio');
-        function fitLanding() { if (hero.offsetWidth) hero.style.setProperty('--k', Math.min(1, hero.offsetWidth / 1340)); }
+        var menu = document.querySelector('.lp-menu');
+        function fitLanding() {
+          if (hero.offsetWidth) hero.style.setProperty('--k', Math.min(1, hero.offsetWidth / 1340));
+          if (menu && menu.clientWidth) { var cs = getComputedStyle(menu); menu.style.setProperty('--s', Math.min(1, (menu.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / 1122)); }
+        }
         if ('ResizeObserver' in window) new ResizeObserver(fitLanding).observe(hero); else addEventListener('resize', fitLanding);
         fitLanding();
         // Para as voltas do anel e a musa flutuando quando o topo sai da tela
