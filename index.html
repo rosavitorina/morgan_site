@@ -686,6 +686,100 @@
 </style>
 
 
+  <style id="landing">
+    /* ===== Página inicial no estilo do protótipo da Morgan (dez/2026) ===== */
+    .lp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Barra de status */
+    .lp-topbar {
+      display: flex; align-items: center; gap: 8px; max-width: 100%; padding: 7px max(16px, calc((100% - 1152px) / 2));
+      background: linear-gradient(135deg, #000014, #181a30 50%, #000014); border-bottom: 1px solid rgba(255, 255, 255, .1);
+      font: 400 11px/1.5 'JetBrains Mono', monospace; color: #f4f4f6; letter-spacing: .02em;
+    }
+    .lp-dot { width: 8px; height: 8px; border-radius: 50%; background: #7a9cff; flex: none; animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
+    .lp-topbar a { margin-left: auto; color: #9a9aa8; display: flex; padding: 2px; }
+    .lp-topbar a:hover { color: #fff; }
+
+    /* Palco do topo: 1430 x 706 px nas medidas do protótipo, escalado por --k (fitLanding) */
+    .lp-hero { --k: .5; position: relative; overflow: hidden; height: calc(706px * var(--k)); }
+    .lp-stage { position: absolute; left: 50%; top: 0; width: 1430px; height: 706px; transform-origin: 50% 0; transform: translateX(-50%) scale(var(--k)); pointer-events: none; }
+    .lp-stage > * { position: absolute; display: block; }
+    .lp-m { background: #e5e7eb; -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat; }
+    .lp-fundo { left: -29px; top: -499px; width: 1508px; height: 1204px; max-width: none; opacity: .15; }
+    .lp-anel-grande { --img: url(./assets/img/landing/anel-espinhos.png); left: 352px; top: -131px; width: 735px; height: 710px; opacity: .1; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    .lp-glow { border-radius: 50%; }
+    .lp-g1 { left: -259px; top: -235px; width: 893px; height: 893px; background: radial-gradient(circle, rgba(49, 88, 135, .22), transparent 64%); }
+    .lp-g2 { left: 915px; top: 243px; width: 749px; height: 749px; background: radial-gradient(circle, rgba(118, 78, 168, .14), transparent 64%); }
+    .lp-g3 { left: 288px; top: 579px; width: 576px; height: 576px; background: radial-gradient(circle, rgba(123, 163, 216, .12), transparent 66%); }
+    .lp-g4 { left: 640px; top: -212px; width: 285px; height: 285px; background: radial-gradient(circle, rgba(244, 244, 246, .06), transparent 66%); }
+    .lp-pontos { left: 523px; top: 20px; width: 384px; height: 384px; border-radius: 50%; background: radial-gradient(circle closest-side, #0b112d 31%, transparent 34%) 0 0 / 14px 14px, rgba(255, 255, 255, .2); }
+    /* Portão do cemitério desenhado em xadrez azul (aparece no topo e no fim da página) */
+    .lp-portao {
+      opacity: .2;
+      background: linear-gradient(135deg, #070066 25%, transparent 25%) -7.5px 0 / 15px 15px, linear-gradient(225deg, #070066 25%, transparent 25%) -7.5px 0 / 15px 15px,
+                  linear-gradient(315deg, #070066 25%, transparent 25%) 0 0 / 15px 15px, linear-gradient(45deg, #070066 25%, #fff 25%) 0 0 / 15px 15px;
+      -webkit-mask: url(./assets/img/landing/portao.webp) center / 100% 100% no-repeat; mask: url(./assets/img/landing/portao.webp) center / 100% 100% no-repeat;
+    }
+    .lp-portao-hero { left: -36px; top: 104px; width: 1511px; height: 602px; }
+    .lp-espiral { left: 145px; top: -213px; width: 1146px; height: 835px; color: #c8ddf9; opacity: .3; fill: none; stroke-width: 1.1; }
+    .lp-musa { left: 469px; top: 49px; width: 496px; height: 643px; -webkit-mask: url(./assets/img/landing/musa-mascara.svg) 0 0 / 100% 100% no-repeat; mask: url(./assets/img/landing/musa-mascara.svg) 0 0 / 100% 100% no-repeat; animation: lpFloat 4s ease-out infinite; }
+    .lp-musa .lp-m { --img: url(./assets/img/landing/musa.png); position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    .lp-anel { --img: url(./assets/img/landing/anel-espinhos.png); left: 498px; top: -13px; width: 434px; height: 447px; }
+    .lp-cruz { --img: url(./assets/img/landing/cruz.webp); }
+    .lp-c1 { left: 139px; top: -10px; width: 350px; height: 360px; }
+    .lp-c2 { left: 139px; top: -17px; width: 350px; height: 360px; }
+    .lp-c3 { left: 59px; top: 123px; width: 206px; height: 212px; opacity: .9; transform: scaleX(-1); }
+    .lp-par .lp-cruz { position: absolute; transform: scaleY(-1); }
+    .lp-par .lp-cruz:not(.lp-fill) { left: 1.3%; top: 2.2%; width: 95.6%; height: 97.8%; }
+    .lp-par .lp-fill { inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    .lp-p1 { left: 1014px; top: 186px; width: 212px; height: 275px; }
+    .lp-p2 { left: 1090px; top: 49px; width: 278px; height: 331px; }
+    .lp-titulo {
+      left: 153px; top: 388px; width: 1124px; height: 146px; display: flex !important; align-items: center; white-space: pre;
+      font: 800 147.9px/1.2 'UnifrakturMaguntia', serif; letter-spacing: 15.6px;
+      background: linear-gradient(135deg, #7c7996 0%, #f6f5ff 50%, #807d99 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #fff;
+      box-shadow: 0 1px 3px -.5px rgba(255, 255, 255, .33), 0 2px 6px -1px rgba(255, 255, 255, .33), 0 4px 12px -2px rgba(255, 255, 255, .33), 0 8px 24px -4px rgba(255, 255, 255, .33);
+    }
+    .lp-titulo-2 { left: 182px; top: 521px; width: 1068px; height: 96px; display: flex !important; align-items: center; white-space: pre; font: 700 80px/1.2 'Cormorant Garamond', serif; letter-spacing: 13.1px; color: #fff; }
+    .lp-arroba { left: 503px; top: 622px; width: 436px; height: 63px; white-space: pre; font: 400 49.5px/1.5 'JetBrains Mono', monospace; color: #9a9aa8; }
+    @keyframes lpFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+
+    /* Faixa de estilos e luas */
+    .lp-faixa { border-top: 1px solid rgba(255, 255, 255, .08); }
+    .lp-faixa .marquee { margin-inline: 0; }
+    .lp-luas { padding-block: 10px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+
+    /* Menu: botões brancos sobre faixas de filigrana (laço) */
+    .lp-menu { padding: 50px 16px 44px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+    .lp-linha {
+      --h: clamp(46px, 5.7vw, 81px); position: relative; height: var(--h); max-width: 1122px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-around; background: radial-gradient(circle at 50% 50%, #16172c, #100e16);
+    }
+    .lp-linha::before {
+      content: ''; position: absolute; inset: 0; background: #e5e7eb; pointer-events: none;
+      -webkit-mask: url(./assets/img/landing/laco-h.webp) center / calc(var(--h) * 2.47) 100% repeat-x; mask: url(./assets/img/landing/laco-h.webp) center / calc(var(--h) * 2.47) 100% repeat-x;
+    }
+    .lp-linha-2 { --h: clamp(34px, 3.8vw, 54px); max-width: 938px; margin-top: calc(var(--h) * -.2); justify-content: space-evenly; }
+    .lp-pill {
+      position: relative; z-index: 1; padding: .22em .42em; border-radius: 999px; background: #f4f4f6; color: #070709;
+      font: 600 clamp(13px, 1.5vw, 21.2px)/1.3 'Cinzel', serif; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .lp-pill:hover, .lp-pill:focus-visible { box-shadow: 0 0 0 2px #070709, 0 0 0 3px rgba(123, 163, 216, .8), 0 0 18px rgba(123, 163, 216, .55); transform: translateY(-1px); outline: none; }
+
+    /* Fim da página inicial: arco do portão atrás da seta */
+    .lp-fim { position: relative; height: clamp(150px, 14vw, 200px); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+    .lp-fim .lp-portao { position: absolute; z-index: -1; left: 50%; top: calc(min(1511px, 106vw) * -.087); width: min(1511px, 106vw); aspect-ratio: 1511 / 602; transform: translateX(-50%); pointer-events: none; }
+    #page-home { position: relative; isolation: isolate; overflow-x: clip; }
+
+    /* Sobre mim: área vazia para a Morgan escrever depois */
+    .lp-sobre { min-height: 8rem; color: #9a9aa8; font-size: .9rem; line-height: 1.65; }
+    .lp-sobre p + p { margin-top: 1rem; }
+    .admin-on .lp-sobre:empty { border: 1px dashed rgba(255, 255, 255, .2); border-radius: 4px; display: grid; place-items: center; }
+    .admin-on .lp-sobre:empty::before { content: 'Seu texto vai aqui (este aviso só aparece no seu PC)'; font: 400 11px 'JetBrains Mono', monospace; }
+
+    @media (prefers-reduced-motion: reduce) { .lp-musa, .lp-dot { animation: none; } }
+  </style>
 </head>
 <body class="antialiased selection:bg-alabaster selection:text-obsidian">
   <!-- Ícones desenhados no próprio site (antes vinham de um CDN externo) -->
@@ -1017,115 +1111,77 @@
     </button>
   </div>
 
-  <!-- BARRA DE STATUS SUPERIOR -->
-    <div class="bg-charcoal/90 border-b border-white/10 py-2 px-4 text-[11px] font-mono">
-      <div class="max-w-6xl mx-auto flex items-center justify-between">
-        <div class="flex items-center gap-2 text-alabaster">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>AGENDA ABERTA • BLACKWORK, DARK ART &amp; FLASHES EXCLUSIVOS</span>
-        </div>
-        <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" class="text-mist hover:text-white flex items-center gap-1">
-          <svg class="ico text-sm" aria-hidden="true"><use href="#i-insta"/></svg> @_morgantattoo
-        </a>
-      </div>
+  <!-- BARRA DE STATUS SUPERIOR (protótipo) -->
+    <div class="lp-topbar">
+      <span class="lp-dot" aria-hidden="true"></span>
+      <span>ESTÚDIO EXCLUSIVO EM SÃO JOSÉ - SC</span>
+      <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Morgan (@_morgantattoo)">
+        <svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>
+      </a>
     </div>
 
-    <!-- 1. HERO COM LOGO TRANSPARENTE ANIMADA -->
-    <div id="inicio" class="pt-6 pb-4 px-4 relative overflow-hidden has-art">
-      <i class="fili fili-tr" aria-hidden="true"></i><i class="fili fili-bl fili-sm" aria-hidden="true"></i>
-      <div class="art-bg art-hero" aria-hidden="true"></div>
-      <div class="max-w-4xl mx-auto flex flex-col items-center text-center">
-
-        <!-- Palco 3D da Logo Transparente -->
-        <div class="tilt-wrap relative flex items-center justify-center my-2">
-          
-          <!-- Halo radial luminoso de fundo -->
-          <div id="RadialBacklight" class="logo-backlight pointer-events-none w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-white/20 blur-3xl transition-all duration-500"></div>
-
-          <!-- Espiral que se desenha e gira devagar atrás da logo -->
-          <svg class="orbit-ring hero-spiral pointer-events-none w-[330px] h-[330px] sm:w-[430px] sm:h-[430px]" aria-hidden="true"><use href="#i-spiral"/></svg>
-          <!-- Anel astral pontilhado girando atrás do PNG transparente -->
-          <svg class="orbit-ring animate-ring pointer-events-none w-[310px] h-[310px] sm:w-[400px] sm:h-[400px] opacity-45" viewBox="0 0 400 400" aria-hidden="true">
-            <circle cx="200" cy="200" r="190" fill="none" stroke="#F4F4F6" stroke-width="1" stroke-dasharray="4 9"></circle>
-            <circle cx="200" cy="200" r="176" fill="none" stroke="#F4F4F6" stroke-width="1.2" stroke-dasharray="16 24"></circle>
-          </svg>
-
-          <!-- Container Interativo da Logo Transparente -->
-          <div id="logoTiltBox" onmousemove="tiltLogo(event)" onmouseleave="resetTilt()" class="tilt-inner aura-silver relative w-[280px] sm:w-[360px] aspect-square flex items-center justify-center select-none" title="Passe o mouse para inclinar em 3D" style="transform: rotateX(0deg) rotateY(0deg) scale(1);">
-
-            <div class="animate-float relative w-full h-full flex items-center justify-center">
-              <img id="morganLogoImg" src="./assets/img/logo3ideia4.png" alt="Morgan Tattoo Logo Oficial" class="w-full h-full object-contain relative z-20">
-            </div>
-
-          </div>
-        </div>
-
+    <!-- 1. TOPO DO PROTÓTIPO: cruzes, anel de espinhos, musa e o nome.
+         O palco tem 1430 x 706 px e é escalado para a largura da tela (fitLanding). -->
+    <div id="inicio" class="lp-hero">
+      <div class="lp-stage" aria-hidden="true">
+        <img class="lp-fundo" src="./assets/img/landing/fundo.webp" alt="" decoding="async">
+        <i class="lp-m lp-anel-grande"></i>
+        <i class="lp-glow lp-g1"></i><i class="lp-glow lp-g2"></i><i class="lp-glow lp-g3"></i><i class="lp-glow lp-g4"></i>
+        <i class="lp-pontos"></i>
+        <i class="lp-portao lp-portao-hero"></i>
+        <svg class="lp-espiral"><use href="#i-spiral"/></svg>
+        <i class="lp-musa"><i class="lp-m"></i></i>
+        <i class="lp-m lp-anel"></i>
+        <i class="lp-m lp-cruz lp-c1"></i><i class="lp-m lp-cruz lp-c2"></i><i class="lp-m lp-cruz lp-c2"></i><i class="lp-m lp-cruz lp-c3"></i>
+        <i class="lp-par lp-p1"><i class="lp-m lp-cruz"></i><i class="lp-m lp-cruz lp-fill"></i></i>
+        <i class="lp-par lp-p2"><i class="lp-m lp-cruz"></i><i class="lp-m lp-cruz lp-fill"></i></i>
+        <span class="lp-titulo">m  o  r  g  a  n</span>
+        <span class="lp-titulo-2">t     a     t     t     o     o</span>
+        <span class="lp-arroba">@_morgantattoo</span>
       </div>
+      <h1 class="lp-sr">Morgan Tattoo (@_morgantattoo)</h1>
     </div>
 
-    <!-- 2. MENU DE NAVEGAÇÃO FLUTUANTE STICKY -->
-    <header class="sticky top-3 z-50 px-3 sm:px-6 my-2">
-      <div class="max-w-4xl mx-auto backdrop-blur-xl bg-charcoal/90 border border-white/20 rounded-sm px-3 sm:px-5 py-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] flex items-center justify-between gap-2">
-        
-        <a href="https://www.instagram.com/_morgantattoo/" target="_blank" rel="noopener noreferrer" class="nav-insta" aria-label="Instagram da Morgan (@_morgantattoo)">
-          <svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg><span class="nav-insta-txt">_morgantattoo</span>
-        </a>
-
-        <a href="#home" onclick="showPage('home'); return false;" class="nav-logo" aria-label="Morgan Tattoo: página inicial">
-          <img src="./assets/img/logo3ideia4.png" alt="" width="40" height="40" decoding="async">
-        </a>
-
-        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" aria-label="Navegação Principal">
-          <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="nav-pill active px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider transition whitespace-nowrap">
-            Início
-          </a>
-          <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-bolt"/></svg> Flashes
-          </a>
-          <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap flex items-center gap-1">
-            <svg class="ico navy-glow-text" aria-hidden="true"><use href="#i-moon"/></svg> Provador
-          </a>
-          <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Orçamento
-          </a>
-          <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider text-mist hover:text-alabaster transition whitespace-nowrap">
-            Pós-Tattoo
-          </a>
-        </nav>
-
-        <a href="#orcamento" onclick="showPage('orcamento'); return false;" class="bg-alabaster text-obsidian hover:bg-white px-3 py-1.5 rounded-sm font-serif lowercase tracking-[0.16em] text-xs sm:text-sm font-bold transition shrink-0 flex items-center gap-1">
-          <span>agendar</span>
-          <svg class="ico text-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-      </div>
-    </header>
-
-    <!-- Frase de Apresentação abaixo do Menu Flutuante -->
-    <div class="pt-6 pb-14 px-4 border-b border-white/10 text-center">
-      <div class="max-w-3xl mx-auto space-y-4">
-        <h1 class="font-serif text-3xl sm:text-5xl text-alabaster leading-tight">
-          Arte autoral sombria, <span class="italic font-normal text-white/85">misticismo e contraste</span> na pele.
-        </h1>
-        <p class="text-mist text-sm sm:text-base max-w-xl mx-auto font-light">
-          Especialista em <strong class="text-alabaster">Blackwork</strong>, musas élficas e aladas, estética <em>dark anime</em>, nuvens orientais e cyber-sigilism.
-        </p>
-      </div>
-      <!-- Faixa de estilos deslizando devagar (a segunda metade repete a primeira para o loop não ter emenda) -->
-      <div class="marquee mt-10" aria-hidden="true">
+    <!-- Faixa de estilos deslizando devagar (a segunda metade repete a primeira para o loop não ter emenda) -->
+    <div class="lp-faixa">
+      <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span>blackwork</span><b>✦</b><span>musas élficas</span><b>✦</b><span>dark anime</span><b>✦</b><span>cyber-sigilism</span><b>✦</b><span>nuvens orientais</span><b>✦</b><span>flashes 1:1</span><b>✦</b>
-          <span>blackwork</span><b>✦</b><span>musas élficas</span><b>✦</b><span>dark anime</span><b>✦</b><span>cyber-sigilism</span><b>✦</b><span>nuvens orientais</span><b>✦</b><span>flashes 1:1</span><b>✦</b>
+          <span>blackwork</span><b>✦</b><span>bold line</span><b>✦</b><span>manga style</span><b>✦</b><span>cybersigilism</span><b>✦</b><span>lettering</span><b>✦</b><span>flashes</span><b>✦</b>
+          <span>blackwork</span><b>✦</b><span>bold line</span><b>✦</b><span>manga style</span><b>✦</b><span>cybersigilism</span><b>✦</b><span>lettering</span><b>✦</b><span>flashes</span><b>✦</b>
         </div>
       </div>
-      <div class="moon-phases mt-10" aria-hidden="true"><i class="moon m0"></i><i class="moon m1"></i><i class="moon m2"></i><i class="moon m3"></i><i class="moon m4"></i><i class="moon m5"></i><i class="moon m6"></i><i class="moon m7"></i><i class="moon m8"></i></div>
+      <div class="moon-phases lp-luas" aria-hidden="true"><i class="moon m0"></i><i class="moon m1"></i><i class="moon m2"></i><i class="moon m3"></i><i class="moon m4"></i><i class="moon m5"></i><i class="moon m6"></i><i class="moon m7"></i><i class="moon m8"></i></div>
     </div>
+
+    <!-- 2. MENU DO PROTÓTIPO: botões brancos sobre faixas de filigrana -->
+    <nav class="lp-menu has-art" aria-label="Navegação Principal">
+      <i class="fili fili-tl" aria-hidden="true"></i><i class="fili fili-tr fili-sm" aria-hidden="true"></i>
+      <div class="lp-linha">
+        <a href="#home" onclick="showPage('home'); return false;" data-page="home" class="lp-pill">Início</a>
+        <a href="#provador" onclick="showPage('provador'); return false;" data-page="provador" class="lp-pill">Provador</a>
+        <a href="#flashes" onclick="showPage('flashes'); return false;" data-page="flashes" class="lp-pill">Artes</a>
+      </div>
+      <div class="lp-linha lp-linha-2">
+        <a href="#cuidados" onclick="showPage('cuidados'); return false;" data-page="cuidados" class="lp-pill">Cicatrização</a>
+        <a href="#orcamento" onclick="showPage('orcamento'); return false;" data-page="orcamento" class="lp-pill">Orçamento</a>
+      </div>
+    </nav>
+
+    <script>
+      // Escala o palco do topo (1430 px de largura no protótipo) para caber na tela.
+      (function () {
+        var hero = document.getElementById('inicio');
+        function fitLanding() { if (hero.offsetWidth) hero.style.setProperty('--k', Math.min(1, hero.offsetWidth / 1340)); }
+        if ('ResizeObserver' in window) new ResizeObserver(fitLanding).observe(hero); else addEventListener('resize', fitLanding);
+        fitLanding();
+      })();
+    </script>
 
     <!-- SEÇÃO PORTFÓLIO (obras realizadas na página inicial) -->
     <div id="portfolio" class="py-16 px-4 border-b border-white/10 has-art">
       <i class="fili fili-tl" aria-hidden="true"></i><i class="fili fili-br fili-sm" aria-hidden="true"></i>
       <div class="max-w-6xl mx-auto">
-        <h2 class="font-serif text-3xl sm:text-4xl text-alabaster mt-1 mb-8">Portfólio</h2>
-
+        <h2 class="lp-sr">Portfólio</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="portfolioGrid">
           <!-- Conteúdo gerado dinamicamente via renderPortfolio() -->
         </div>
@@ -1136,33 +1192,10 @@
     <div class="py-16 px-4 border-b border-white/10 has-art">
       <i class="fili fili-br" aria-hidden="true"></i>
       <div class="art-bg art-lanca" aria-hidden="true"></div>
-      <!-- ✏️ EDITE AQUI: SOBRE MIM -->
+      <!-- ✏️ EDITE AQUI: SOBRE MIM. Escreva os parágrafos dentro da div lp-sobre, cada um num <p>. -->
       <div class="max-w-3xl mx-auto">
-        <h2 class="font-serif text-3xl sm:text-4xl text-alabaster mt-1 mb-6">Sobre Mim</h2>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <div class="space-y-4 text-mist text-sm leading-relaxed">
-            <!-- EDITE O TEXTO ABAIXO com sua apresentação -->
-            <p>Olá! Sou Morgan, tatuadora sediada em [Sua Cidade]. Me especializo em Blackwork, arte autoral sombria, musas élficas e estética dark anime.</p>
-            <p>Cada tattoo é uma obra única, feita com intenção e cuidado. Minha inspiração vem do misticismo, do universo gótico e da cultura oriental.</p>
-            <p>Estou disponível para atendimentos sob agendamento. Fique à vontade para enviar sua ideia!</p>
-            <!-- FIM DO TEXTO EDITÁVEL -->
-          </div>
-          <div class="fx-card bg-charcoal border border-white/15 p-5 rounded-sm space-y-3">
-            <!-- ✏️ EDITE: LOCAIS DE ATENDIMENTO -->
-            <span class="text-xs font-mono navy-glow-text uppercase tracking-widest">Locais de Atendimento</span>
-            <ul class="space-y-2 text-sm text-alabaster">
-              <li class="flex items-start gap-2">
-                <span class="text-mist mt-0.5">📍</span>
-                <span>[Seu endereço principal aqui]<br><span class="text-xs text-mist">Bairro, Cidade — UF</span></span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-mist mt-0.5">📍</span>
-                <span>[Segundo local ou "A combinar"]<br><span class="text-xs text-mist">Informe no agendamento</span></span>
-              </li>
-            </ul>
-            <!-- FIM DOS LOCAIS EDITÁVEIS -->
-          </div>
-        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-alabaster mt-1 mb-6">Sobre mim</h2>
+        <div class="lp-sobre" id="sobreMim"></div>
       </div>
     </div>
 
@@ -1172,15 +1205,11 @@
       <div class="art-bg art-vermelha" aria-hidden="true"></div>
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <h2 class="font-serif text-3xl sm:text-4xl text-alabaster mt-1">Experiências na Pele</h2>
-            <p class="text-mist text-sm mt-1">O que quem já passou pela agulha da Morgan diz sobre a sessão e cicatrização.</p>
-          </div>
+          <h2 class="lp-sr">Depoimentos</h2>
           <div class="self-start flex flex-col items-start sm:items-end gap-2">
             <a href="https://ig.me/m/_morgantattoo" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-sm bg-alabaster hover:bg-white text-obsidian text-xs font-mono font-semibold transition flex items-center gap-1.5 shadow-lg">
               <span>✦ MANDAR MEU RELATO</span>
             </a>
-            <span class="text-[11px] text-mist max-w-[17rem] sm:text-right">Fez tattoo comigo? Me conta pelo Instagram. Com a sua autorização, o relato entra aqui.</span>
             <button type="button" id="addReviewLocalBtn" onclick="openReviewAdmin()" class="hidden px-3 py-1.5 border border-white/25 text-alabaster text-[11px] font-mono hover:border-alabaster transition">+ ADICIONAR DEPOIMENTO (só no seu PC)</button>
           </div>
         </div>
@@ -1193,13 +1222,11 @@
     </div>
 
 
-    <!-- Seta para próxima página (#flashes) -->
-    <div class="flex justify-center py-12">
-      <a href="#flashes" onclick="showPage('flashes'); return false;" 
-         class="flex flex-col items-center gap-2 text-mist hover:text-alabaster transition group cursor-pointer"
-         aria-label="Ver Flashes Disponíveis">
-        <span class="text-xs font-mono uppercase tracking-widest opacity-60 group-hover:opacity-100 transition">flashes</span>
-        <svg class="w-8 h-8 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <!-- Fim da página inicial: arco do portão (protótipo) e seta para os flashes -->
+    <div class="lp-fim">
+      <i class="lp-portao" aria-hidden="true"></i>
+      <a href="#flashes" onclick="showPage('flashes'); return false;" class="text-mist hover:text-alabaster transition" aria-label="Ver as artes (flashes)">
+        <svg class="w-8 h-8 animate-bounce" style="width:58px;height:58px" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
         </svg>
       </a>
