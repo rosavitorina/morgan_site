@@ -701,7 +701,11 @@
     .lp-topbar a:hover { color: #fff; }
 
     /* Palco do topo: 1430 x 706 px nas medidas do protótipo, escalado por --k (fitLanding) */
-    .lp-hero { --k: .5; position: relative; overflow: hidden; height: calc(706px * var(--k)); }
+    /* O topo passa por cima da barra de status (efeito de sair da tela): o recorte deixa 60 px para cima
+       e corta os lados e o fundo. Fundo e brilhos de cima ficam recortados no limite do topo. */
+    .lp-hero { --k: .5; position: relative; z-index: 2; pointer-events: none; height: calc(706px * var(--k)); margin-top: calc(-22px * var(--k)); clip-path: inset(-60px 0 0 0); }
+    .lp-fundo { clip-path: inset(521px 0 0 0); }
+    .lp-g1 { clip-path: inset(257px 0 0 0); } .lp-g4 { clip-path: inset(234px 0 0 0); }
     .lp-stage { position: absolute; left: 50%; top: 0; width: 1430px; height: 706px; transform-origin: 50% 0; transform: translateX(-50%) scale(var(--k)); pointer-events: none; }
     .lp-stage > * { position: absolute; display: block; }
     .lp-m { background: #e5e7eb; -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat; }
@@ -742,7 +746,7 @@
     }
     .lp-titulo-2 { left: 182px; top: 521px; width: 1068px; height: 96px; display: flex !important; align-items: center; white-space: pre; font: 700 80px/1.2 'Cormorant Garamond', serif; letter-spacing: 13.1px; color: #fff; }
     .lp-arroba { left: 503px; top: 622px; width: 436px; height: 63px; white-space: pre; font: 400 49.5px/1.5 'JetBrains Mono', monospace; color: #9a9aa8; }
-    @keyframes lpFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+    @keyframes lpFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
 
     /* Faixa de estilos e luas */
     .lp-faixa { border-top: 1px solid rgba(255, 255, 255, .08); }
@@ -814,11 +818,13 @@
        Abertura: o topo "se desenha" uma vez (espiral, anel, musa, cruzes como tinta, nome).
        Troca de página: só o conteúdo de baixo entra; o topo fica. */
     :root { --lp-ease: cubic-bezier(.16, 1, .3, 1); }
-    .lp-glow, .lp-pontos, .lp-fundo { animation: lpFade 1.6s ease-out both; }
+    .lp-glow, .lp-fundo { animation: lpFade 1.6s ease-out both; }
+    /* A logo inteira (pontos, anel e vampira) flutua junto, no mesmo compasso */
+    .lp-pontos { animation: lpFade 1.6s ease-out both, lpFloat 5s ease-in-out 1.5s infinite; }
     .lp-espiral { stroke-dasharray: 1000; animation: lpDraw 2.6s var(--lp-ease) .1s both; }
-    .lp-anel { animation: lpRingIn 1.2s var(--lp-ease) .2s both, lpSpin 160s linear 1.4s infinite; }
+    .lp-anel { animation: lpRingIn 1.2s var(--lp-ease) .2s both, lpSpin 160s linear 1.4s infinite, lpFloat 5s ease-in-out 1.5s infinite; }
     .lp-anel-grande { animation: lpFade 2s ease-out both, lpSpin 240s linear infinite reverse; }
-    .lp-musa { animation: lpMusaIn 1.1s var(--lp-ease) .4s both, lpFloat 4s ease-in-out 1.5s infinite; }
+    .lp-musa { animation: lpMusaIn 1.1s var(--lp-ease) .4s both, lpFloat 5s ease-in-out 1.5s infinite; }
     .lp-cruz.lp-c1, .lp-cruz.lp-c2, .lp-cruz.lp-c3, .lp-par { animation: lpInk 1.3s var(--lp-ease) both; }
     .lp-c1 { animation-delay: .55s !important; } .lp-c2 { animation-delay: .7s !important; } .lp-c3 { animation-delay: .85s !important; }
     .lp-p2 { animation-delay: .6s !important; } .lp-p1 { animation-delay: .8s !important; }
