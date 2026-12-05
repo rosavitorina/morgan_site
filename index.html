@@ -703,7 +703,8 @@
     /* Palco do topo: 1430 x 706 px nas medidas do protótipo, escalado por --k (fitLanding) */
     /* O topo passa por cima da barra de status (efeito de sair da tela): o recorte deixa 60 px para cima
        e corta os lados e o fundo. Fundo e brilhos de cima ficam recortados no limite do topo. */
-    .lp-hero { --k: .5; position: relative; z-index: 2; pointer-events: none; height: calc(706px * var(--k)); margin-top: calc(-22px * var(--k)); clip-path: inset(-60px 0 0 0); }
+    .lp-hero { --k: .5; position: relative; z-index: 2; pointer-events: none; height: calc(706px * var(--k)); margin-top: calc(-22px * var(--k)); clip-path: inset(-60px 0 0 0); overflow-x: clip; }
+    /* overflow-x: clip impede o palco de 1430 px de alargar a página no celular (o clip-path só recorta o desenho) */
     .lp-fundo { clip-path: inset(521px 0 0 0); }
     .lp-g1 { clip-path: inset(257px 0 0 0); } .lp-g4 { clip-path: inset(234px 0 0 0); }
     .lp-stage { position: absolute; left: 50%; top: 0; width: 1430px; height: 706px; transform-origin: 50% 0; transform: translateX(-50%) scale(var(--k)); pointer-events: none; }
@@ -886,6 +887,31 @@
     .pf-tile:hover img, .pf-tile:focus-visible img { transform: scale(1.06); filter: saturate(1); }
     .pf-tile:hover::after, .pf-tile:focus-visible::after { box-shadow: inset 0 0 0 1px rgba(123, 163, 216, .7); }
     .pf-vazio { display: grid; place-items: center; padding: 8px; text-align: center; font: 400 11px/1.4 'JetBrains Mono', monospace; color: #9a9aa8; cursor: default; }
+
+    /* Player da trilha sonora: painel no tema, abre a partir do botão da música */
+    #spotifyFloatingWidget { position: fixed; }
+    .lp-player {
+      position: absolute; left: 0; bottom: calc(100% + 12px); width: min(330px, calc(100vw - 32px)); padding: 12px 12px 10px;
+      border-radius: 16px; border: 1px solid rgba(214, 222, 240, .2);
+      background: linear-gradient(160deg, rgba(30, 33, 58, .94), rgba(9, 9, 15, .96));
+      box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .07);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      transform-origin: 28px calc(100% + 40px); opacity: 0; scale: .9; translate: 0 10px; visibility: hidden;
+      transition: opacity .22s ease, scale .3s var(--lp-ease, ease), translate .3s var(--lp-ease, ease), visibility 0s linear .3s;
+    }
+    .lp-player.is-open { opacity: 1; scale: 1; translate: 0 0; visibility: visible; transition-delay: 0s; }
+    .lp-player-topo { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 10px; margin-bottom: 10px; border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, rgba(214, 222, 240, .28), transparent) 1; }
+    .lp-player-titulo { display: flex; align-items: center; gap: 8px; font: 600 12px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: #e3e7f3; }
+    .lp-player-titulo .ico { color: #7ba3d8; width: 14px; height: 14px; }
+    .lp-player-fechar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #9a9aa8; border: 1px solid rgba(255, 255, 255, .12); transition: color .2s, border-color .2s, background-color .2s; }
+    .lp-player-fechar svg { width: 15px; height: 15px; }
+    .lp-player-fechar:hover, .lp-player-fechar:focus-visible { color: #f4f4f6; border-color: rgba(123, 163, 216, .6); background: rgba(123, 163, 216, .1); }
+    .lp-player-embed { border-radius: 12px; overflow: hidden; background: #121212; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
+    .lp-player-embed iframe { display: block; border: 0; }
+    .lp-player-dica { margin-top: 8px; text-align: center; font: 400 11px/1.4 'JetBrains Mono', monospace; color: #9a9aa8; }
+    /* No celular a etiqueta da música batia na do coração */
+    @media (max-width: 639px) { .orb-music .orb-label { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .lp-player { transition: opacity .2s ease, visibility 0s linear .2s; scale: 1; translate: 0 0; } }
   </style>
 </head>
 <body class="antialiased selection:bg-alabaster selection:text-obsidian">
@@ -1217,19 +1243,17 @@
       <!-- WIDGET FLUTUANTE: SPOTIFY PLAYER DISCRETO (Com alternador de som) -->
   <div id="spotifyFloatingWidget" class="fixed bottom-4 left-4 z-[70] flex flex-col items-start gap-2">
     <!-- Card do Player recolhível -->
-    <div id="spotifyPlayerCard" class="hidden bg-charcoal/95 border border-white/20 rounded-sm shadow-2xl p-2.5 backdrop-blur-xl w-[280px] sm:w-[320px] transition-all">
-      <div class="flex items-center justify-between pb-2 border-b border-white/10 text-xs font-mono">
-        <div class="flex items-center gap-1.5 text-alabaster">
-          <svg class="w-4 h-4 text-[#1DB954]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-          <span class="font-semibold uppercase tracking-wider text-[10px]">Trilha Sonora</span>
-        </div>
-        <button type="button" onclick="toggleSpotifyWidget(false)" class="text-mist hover:text-white text-base px-1">✕</button>
+    <div id="spotifyPlayerCard" class="lp-player" role="dialog" aria-label="Trilha sonora" aria-hidden="true" inert>
+      <div class="lp-player-topo">
+        <span class="lp-player-titulo"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>trilha sonora</span>
+        <button type="button" class="lp-player-fechar" onclick="toggleSpotifyWidget(false)" aria-label="Fechar a trilha sonora">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
-      <!-- Embed Player oficial do Spotify com a playlist darkwave mortem -->
-      <div class="mt-2 rounded overflow-hidden bg-black/50">
-        <iframe id="spotifyIframe" style="border-radius:10px" src="https://open.spotify.com/embed/playlist/7vfoxV8cFSInY9O0krD5Ac?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="lp-player-embed">
+        <iframe id="spotifyIframe" title="Playlist da Morgan no Spotify" src="https://open.spotify.com/embed/playlist/7vfoxV8cFSInY9O0krD5Ac?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
-      <p class="text-[10px] font-mono text-mist mt-1.5 text-center">Clique no play do Spotify para ouvir enquanto navega.</p>
+      <p class="lp-player-dica">Aperte o play para ouvir enquanto navega.</p>
     </div>
 
     <!-- Botão redondo da música (sem caixa): nota musical que vira equalizador quando o player está aberto -->
@@ -2950,8 +2974,10 @@
       const card = document.getElementById('spotifyPlayerCard');
       const badge = document.getElementById('spotifyBadgeState');
       if (!card) return;
-      const isOpen = typeof forceOpen === 'boolean' ? forceOpen : card.classList.contains('hidden');
-      card.classList.toggle('hidden', !isOpen);
+      const isOpen = typeof forceOpen === 'boolean' ? forceOpen : !card.classList.contains('is-open');
+      card.classList.toggle('is-open', isOpen);
+      card.setAttribute('aria-hidden', String(!isOpen));
+      card.toggleAttribute('inert', !isOpen);
       if (badge) badge.textContent = isOpen ? 'aberta' : 'ouvir';
       const orb = document.getElementById('spotifyOrb');
       if (orb) { orb.classList.toggle('is-on', isOpen); orb.setAttribute('aria-expanded', String(isOpen)); }
