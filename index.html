@@ -710,7 +710,7 @@
     .lp-stage > * { position: absolute; display: block; }
     .lp-m { background: #e5e7eb; -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat; }
     .lp-fundo { left: -29px; top: -499px; width: 1508px; height: 1204px; max-width: none; opacity: .15; }
-    .lp-anel-grande { --img: url(./assets/img/landing/anel-espinhos.png); left: 352px; top: -131px; width: 735px; height: 710px; opacity: .1; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    .lp-anel-grande { --img: url(./assets/img/landing/anel.webp); left: 352px; top: -131px; width: 735px; height: 710px; opacity: .1; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
     .lp-glow { border-radius: 50%; }
     .lp-g1 { left: -259px; top: -235px; width: 893px; height: 893px; background: radial-gradient(circle, rgba(49, 88, 135, .22), transparent 64%); }
     .lp-g2 { left: 915px; top: 243px; width: 749px; height: 749px; background: radial-gradient(circle, rgba(118, 78, 168, .14), transparent 64%); }
@@ -726,9 +726,10 @@
     }
     .lp-portao-hero { left: -36px; top: 104px; width: 1511px; height: 602px; }
     .lp-espiral { left: 145px; top: -213px; width: 1146px; height: 835px; color: #c8ddf9; opacity: .3; fill: none; stroke-width: 1.1; }
-    .lp-musa { left: 469px; top: 49px; width: 496px; height: 643px; -webkit-mask: url(./assets/img/landing/musa-mascara.svg) 0 0 / 100% 100% no-repeat; mask: url(./assets/img/landing/musa-mascara.svg) 0 0 / 100% 100% no-repeat; animation: lpFloat 4s ease-out infinite; }
-    .lp-musa .lp-m { --img: url(./assets/img/landing/musa.png); position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
-    .lp-anel { --img: url(./assets/img/landing/anel-espinhos.png); left: 498px; top: -13px; width: 434px; height: 447px; }
+    /* Vampira e anel em alta (vampirabranca.mdp da Morgan, 3000 px): imagens de verdade, sem máscara */
+    .lp-musa { left: 540.4px; top: 75.1px; width: 372.7px; height: 359px; }
+    .lp-musa .lp-m { position: absolute; inset: 0; -webkit-mask: none; mask: none; background: url(./assets/img/landing/vampira.webp) center / 100% 100% no-repeat; }
+    .lp-anel { left: 498.2px; top: -13px; width: 433.5px; height: 447px; -webkit-mask: none; mask: none; background: url(./assets/img/landing/anel.webp) center / 100% 100% no-repeat; }
     .lp-cruz { --img: url(./assets/img/landing/cruz.webp); }
     .lp-c1 { left: 139px; top: -10px; width: 350px; height: 360px; }
     .lp-c2 { left: 139px; top: -17px; width: 350px; height: 360px; }
@@ -823,7 +824,8 @@
     /* A logo inteira (pontos, anel e vampira) flutua junto, no mesmo compasso */
     .lp-pontos { animation: lpFade 1.6s ease-out both, lpFloat 5s ease-in-out 1.5s infinite; }
     .lp-espiral { stroke-dasharray: 1000; animation: lpDraw 2.6s var(--lp-ease) .1s both; }
-    .lp-anel { animation: lpRingIn 1.2s var(--lp-ease) .2s both, lpSpin 160s linear 1.4s infinite, lpFloat 5s ease-in-out 1.5s infinite; }
+    /* O anel não gira: a vampira tem os espinhos dele no recorte de baixo */
+    .lp-anel { animation: lpRingIn 1.2s var(--lp-ease) .2s both, lpFloat 5s ease-in-out 1.5s infinite; }
     .lp-anel-grande { animation: lpFade 2s ease-out both, lpSpin 240s linear infinite reverse; }
     .lp-musa { animation: lpMusaIn 1.1s var(--lp-ease) .4s both, lpFloat 5s ease-in-out 1.5s infinite; }
     .lp-cruz.lp-c1, .lp-cruz.lp-c2, .lp-cruz.lp-c3, .lp-par { animation: lpInk 1.3s var(--lp-ease) both; }
@@ -835,7 +837,7 @@
     .lp-hero.lp-off .lp-stage *, .lp-hero.lp-off .lp-stage { animation-play-state: paused !important; }
     @keyframes lpFade { from { opacity: 0; } }
     @keyframes lpDraw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
-    @keyframes lpRingIn { from { opacity: 0; scale: .82; filter: blur(6px); } }
+    @keyframes lpRingIn { from { opacity: 0; filter: blur(8px); } }
     @keyframes lpSpin { to { rotate: 360deg; } }
     @keyframes lpMusaIn { from { opacity: 0; filter: blur(14px); } }
     @keyframes lpInk { from { clip-path: inset(0 0 100% 0); opacity: .2; } to { clip-path: inset(0 0 0 0); } }
