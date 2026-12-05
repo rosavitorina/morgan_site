@@ -765,7 +765,9 @@
     /* Menu: faixas com o laço montado como no protótipo (3 peças por metade, metades espelhadas).
        O quadro tem 1122 x 81 px (linha 1) e é escalado por --s, calculado no fitLanding. */
     .lp-menu { --s: .5; --laco: url(./assets/img/landing/laco.webp); padding: 50px 16px 44px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-    .lp-faixa-menu { position: relative; margin: 0 auto; width: calc(1122px * var(--s)); height: calc(81px * var(--s)); background: radial-gradient(circle at 50% 50%, #16172c, #100e16); }
+    /* Só os laços, sem a faixa escura; um brilho frio dá contraste com o fundo */
+    .lp-faixa-menu { position: relative; margin: 0 auto; width: calc(1122px * var(--s)); height: calc(81px * var(--s)); }
+    .lp-faixa-menu .lp-laco { filter: drop-shadow(0 0 2px rgba(220, 230, 255, .55)) drop-shadow(0 0 7px rgba(123, 163, 216, .5)); }
     .lp-f2 { width: calc(938px * var(--s)); height: calc(54px * var(--s)); margin-top: calc(-11px * var(--s)); }
     .lp-f3 { margin-top: calc(17px * var(--s)); opacity: .1; }
     .lp-laco { position: absolute; left: 0; top: 0; width: 1122px; height: 81px; transform-origin: 0 0; transform: scale(var(--s)); pointer-events: none; overflow: visible; }
@@ -775,7 +777,7 @@
     .lp-laco-a { left: 790px; transform: rotate(-90deg); }
     .lp-laco-b { left: 252px; transform: rotate(90deg) scale(-1, 1); }
     .lp-laco-col { left: 0; top: 0; width: 75px; height: 637px; transform-origin: 0 0; transform: scale(1.066667, .915228); }
-    .lp-laco-t { left: 0; width: 75px; height: 218px; background: #e5e7eb; -webkit-mask: var(--laco) center / 100% 100% no-repeat; mask: var(--laco) center / 100% 100% no-repeat; }
+    .lp-laco-t { left: 0; width: 75px; height: 218px; background: #f1f3fa; -webkit-mask: var(--laco) center / 100% 100% no-repeat; mask: var(--laco) center / 100% 100% no-repeat; }
     .lp-laco-t:nth-child(2) { top: 218px; } .lp-laco-t:nth-child(3) { top: 419px; }
 
     /* Botões: prata com brilho em cima, contorno fino escuro e um anel claro por fora */
