@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://morgan.rovisca.workers.dev/sitemap.xml
+Sitemap: https://morgantattoo.com.br/sitemap.xml
